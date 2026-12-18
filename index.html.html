@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>സബർമതി സർഗ്ഗ സാഹിതി | Sabarmathi Sarga Saahithi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #eef2ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Persistent Emblem Header - No box/border/triangle around title */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, #0b132b 0%, #1c2541 52%, #0f766e 100%);
+      color: #fff;
+      padding: 16px 24px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.24);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .emblem-frame {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0b1120;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
+    }
+    .emblem-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-title {
+      margin: 0;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      font-family: 'Noto Serif Malayalam', 'Plus Jakarta Sans', serif;
+      font-size: clamp(1.4rem, 2.9vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: #ccfbf1;
+      font-weight: 500;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Tactile 3D Buttons */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: #2563eb;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.28);
+      transition: transform 0.1s ease, filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(15, 23, 42, 0.28); }
+    .btn-teal { background: #0d9488; }
+    .btn-purple { background: #7c3aed; }
+    .btn-amber { background: #d97706; }
+    .btn-rose { background: #db2777; }
+    .btn-indigo { background: #4f46e5; }
+    .btn-slate { background: #334155; }
+    .btn-danger { background: #dc2626; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 9px; }
+
+    /* Multi-View Colorful Pill Nav + Submenus */
+    .nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      position: sticky;
+      top: 108px;
+      z-index: 40;
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-group { position: relative; }
+    .nav-pill {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--pill-color, #2563eb);
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.22);
+      transition: transform 0.1s ease;
+    }
+    .nav-pill.active { outline: 3px solid #0f172a; outline-offset: 2px; }
+    .nav-pill:active { transform: translateY(2px); }
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 235px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 6px;
+      z-index: 60;
+    }
+    .nav-group:hover .dropdown { display: block; }
+    .dropdown button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .dropdown button:hover { background: var(--surface-soft); }
+
+    .container { max-width: 1320px; margin: 24px auto 68px; padding: 0 20px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .section-banner {
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      color: #fff;
+      margin-bottom: 20px;
+      background: linear-gradient(120deg, var(--sec-a, #0f766e), var(--sec-b, #2563eb));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .section-banner h2 { margin: 0; font-size: 1.5rem; }
+    .section-banner p { margin: 4px 0 0; opacity: 0.94; font-size: 0.94rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      border-left: 6px solid var(--kpi-c, #0f766e);
+      box-shadow: var(--shadow);
+    }
+    .kpi .num { font-size: 1.7rem; font-weight: 800; }
+    .kpi .lbl { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: #1e293b; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-row { margin-bottom: 12px; }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item-top { display: flex; gap: 12px; align-items: center; }
+    .avatar { width: 62px; height: 62px; border-radius: 12px; object-fit: cover; background: #e2e8f0; flex-shrink: 0; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: #e0f2fe; color: #0369a1; }
+    .file-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 4px 9px; font-size: 0.78rem; margin: 2px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 700; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; align-items: center; justify-content: center; z-index: 150; padding: 20px;
+    }
+    .modal-card {
+      background: #fff; border-radius: 18px; max-width: 720px; width: 100%;
+      max-height: 86vh; overflow: auto; padding: 24px; box-shadow: var(--shadow);
+    }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; background: #0f172a; color: #fff;
+      padding: 12px 18px; border-radius: 12px; font-weight: 600; box-shadow: var(--shadow);
+      z-index: 200; display: none;
+    }
+    .empty { text-align: center; padding: 28px; color: var(--muted); border: 2px dashed #cbd5e1; border-radius: 14px; }
+
+    @media print {
+      .nav-bar, .header-controls, .no-print { display: none !important; }
+      .site-header { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="emblem-frame" title="Sabarmathi Sarga Saahithi Emblem">
+          <img id="headerEmblemImg" src="" alt="Sabarmathi Sarga Saahithi Emblem" />
+        </div>
+        <div>
+          <h1 class="brand-title" id="siteTitle">സബർമതി സർഗ്ഗ സാഹിതി</h1>
+          <p class="brand-sub" id="siteSubtitle">Sabarmathi Sarga Saahithi • Literary &amp; Arts Portal</p>
+        </div>
+      </div>
+      <div class="header-controls no-print">
+        <button class="btn btn-teal btn-sm" onclick="toggleLang()" id="langBtn">English</button>
+        <label class="btn btn-amber btn-sm" for="emblemUpload">
+          <span id="emblemBtnText">Change Emblem</span>
+          <input id="emblemUpload" type="file" accept="image/*" hidden onchange="handleEmblemUpload(event)" />
+        </label>
+        <span id="cloudStatusBadge" class="badge" style="background:#0f172a;color:#e2e8f0;padding:6px 10px;border-radius:9px;">Local Only</span>
+        <button class="btn btn-purple btn-sm" onclick="if(window.pushStateToCloud){window.pushStateToCloud(true);}else{showToast('Configure Supabase first');}" id="publishCloudBtn">Publish to Cloud</button>
+        <button class="btn btn-purple btn-sm" onclick="exportJSON()" id="exportJsonBtn">Backup JSON</button>
+        <label class="btn btn-slate btn-sm" for="importJsonInput">
+          <span id="importJsonBtnText">Restore JSON</span>
+          <input id="importJsonInput" type="file" accept=".json,application/json" hidden onchange="importJSON(event)" />
+        </label>
+        <button class="btn btn-indigo btn-sm" onclick="openSiteSettingsModal()" id="editSiteBtn">Edit Site</button>
+        <button class="btn btn-rose btn-sm" onclick="window.print()" id="printBtn">Print</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar no-print" aria-label="Primary Navigation">
+    <div class="nav-inner" id="navInner"></div>
+  </nav>
+
+  <main class="container">
+    <div class="breadcrumb" id="breadcrumb"></div>
+    <div id="viewRoot"></div>
+  </main>
+
+  <div class="modal-backdrop" id="readerModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-card" id="readerCard"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_EMBLEM_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="100" fill="#0b1736"/>
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#d4af37" stroke-width="3"/>
+        <polygon points="100,26 172,150 28,150" fill="none" stroke="#e2e8f0" stroke-width="4"/>
+        <path d="M100 58 C78 58 68 74 78 88 C90 104 126 108 124 130 C122 146 95 152 72 146" fill="none" stroke="#d4af37" stroke-width="8" stroke-linecap="round"/>
+        <path d="M36 154 Q70 132 100 156 Q130 132 164 154" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+        <text x="100" y="180" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700" font-family="sans-serif">SABARMATHI</text>
+      </svg>
+    `);
+
+    const STORAGE_KEY = 'sabarmathi_portal_v5';
+    const DB_NAME = 'SabarmathiVaultDB';
+    const DB_STORE = 'files';
+
+    const state = {
+      lang: 'ml',
+      route: 'home',
+      subFilter: '',
+      emblem: DEFAULT_EMBLEM_SVG,
+      siteTitleMl: 'സബർമതി സർഗ്ഗ സാഹിതി',
+      siteTitleEn: 'Sabarmathi Sarga Saahithi',
+      siteSubMl: 'Sabarmathi Sarga Saahithi • Literary & Arts Portal',
+      siteSubEn: 'സബർമതി സർഗ്ഗ സാഹിതി • സാഹിത്യ & കലാ പോർട്ടൽ',
+      headerGradStart: '#0b132b',
+      headerGradEnd: '#0f766e',
+      execCommittee: [],
+      subCommittees: [],
+      groups: [],
+      members: [],
+      bylaws: { title: '', updated: '', text: '', files: [] },
+      programs: [],
+      activities: [],
+      competitions: [],
+      works: [],
+      registrations: [],
+      about: { titleMl: 'എബൗട്ട് — സബർമതി സർഗ്ഗ സാഹിതി', titleEn: 'About — Sabarmathi Sarga Saahithi', bodyMl: '', bodyEn: '', files: [] },
+      homeWelcomeMl: 'വെൽക്കം ടു സബർമതി സർഗ്ഗ സാഹിതി',
+      homeWelcomeEn: 'Welcome to Sabarmathi Sarga Saahithi',
+      homeSubMl: '',
+      homeSubEn: ''
+    };
+
+    const NAV_ITEMS = [
+      { id: 'home', ml: 'ഹോം', en: 'Home', color: '#0f766e' },
+      { id: 'exec', ml: 'എക്സിക്യൂട്ടീവ് കമ്മിറ്റി', en: 'Executive Committee', color: '#2563eb' },
+      {
+        id: 'sub', ml: 'സബ് കമ്മിറ്റികൾ', en: 'Sub-Committees', color: '#7c3aed',
+        children: ['Arts & Cultural', 'Literature & Publishing', 'Events & Media', 'Finance & Welfare']
+      },
+      {
+        id: 'groups', ml: 'ഗ്രൂപ്പുകൾ & മെമ്പേഴ്സ്', en: 'Groups & Members', color: '#059669',
+        children: ['All Groups', 'Bulk CSV Upload (200+)']
+      },
+      { id: 'bylaws', ml: 'ബൈലോ', en: 'Bylaws', color: '#b45309' },
+      {
+        id: 'programs', ml: 'ഫങ്ക്ഷൻസ് & പ്രോഗ്രാംസ്', en: 'Programs & Functions', color: '#db2777',
+        children: ['All Programs', 'Add New Program']
+      },
+      { id: 'activities', ml: 'ഗ്രൂപ്പ് ആക്ടിവിറ്റീസ്', en: 'Activities', color: '#0284c7' },
+      { id: 'competitions', ml: 'മത്സരങ്ങൾ', en: 'Competitions', color: '#ea580c' },
+      { id: 'works', ml: 'രചനകൾ', en: 'Creative Works', color: '#4f46e5' },
+      { id: 'join', ml: 'ജോയിൻ / രജിസ്റ്റർ', en: 'Join & Register', color: '#16a34a' },
+      { id: 'about', ml: 'എബൗട്ട്', en: 'About', color: '#0e7490' }
+    ];
+
+    function t(ml, en) { return state.lang === 'ml' ? ml : en; }
+    function formatDDMMYY(v) {
+      if (!v) return '';
+      const d = new Date(v);
+      if (isNaN(d.getTime())) return v;
+      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getFullYear()).slice(-2)}`;
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.style.display = 'block';
+      clearTimeout(window.__tt); window.__tt = setTimeout(() => el.style.display = 'none', 3200);
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch { showToast(t('സ്റ്റോറേജ് പരിധി കഴിഞ്ഞു; ഫയലുകൾ Vault-ൽ ഉണ്ട്.', 'Storage quota reached; files are in Vault.')); }
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('sabarmathi_portal_v4') || localStorage.getItem('sabarmathi_portal_v3') || localStorage.getItem('sabarmathi_portal_v2') || localStorage.getItem('sabarmathi_portal_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.assign(state, parsed, { bylaws: Object.assign({ title:'', updated:'', text:'', files:[] }, parsed.bylaws||{}),
+            about: Object.assign({ titleMl:'എബൗട്ട് — സബർമതി സർഗ്ഗ സാഹിതി', titleEn:'About — Sabarmathi Sarga Saahithi', bodyMl:'', bodyEn:'', files:[] }, parsed.about||{}) });
+        }
+      } catch (_) {}
+      applyBranding();
+    }
+
+    function applyBranding() {
+      document.getElementById('headerEmblemImg').src = state.emblem || DEFAULT_EMBLEM_SVG;
+      document.getElementById('siteTitle').textContent = state.lang === 'ml'
+        ? (state.siteTitleMl || 'സബർമതി സർഗ്ഗ സാഹിതി')
+        : (state.siteTitleEn || 'Sabarmathi Sarga Saahithi');
+      document.getElementById('siteSubtitle').textContent = state.lang === 'ml'
+        ? (state.siteSubMl || 'Sabarmathi Sarga Saahithi • Literary & Arts Portal')
+        : (state.siteSubEn || 'സബർമതി സർഗ്ഗ സാഹിതി • സാഹിത്യ & കലാ പോർട്ടൽ');
+      const hdr = document.querySelector('.site-header');
+      if (hdr) {
+        const c1 = state.headerGradStart || '#0b132b';
+        const c2 = state.headerGradEnd || '#0f766e';
+        hdr.style.background = `linear-gradient(135deg, ${c1} 0%, #1c2541 52%, ${c2} 100%)`;
+      }
+      const editBtn = document.getElementById('editSiteBtn');
+      if (editBtn) editBtn.textContent = t('സൈറ്റ് എഡിറ്റ്', 'Edit Site');
+    }
+
+    function openVault() {
+      return new Promise((res, rej) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(DB_STORE)) req.result.createObjectStore(DB_STORE, { keyPath: 'id' }); };
+        req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error);
+      });
+    }
+    async function saveFilesToVault(list) {
+      if (window.cloudAuth && window.cloudAuth.getUser() && window.uploadFilesCloud) {
+        const cloudSaved = await window.uploadFilesCloud(list);
+        if (cloudSaved.length) return cloudSaved;
+      }
+      const db = await openVault(); const saved = [];
+      for (const f of Array.from(list || [])) {
+        const id = 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+        const buf = await f.arrayBuffer();
+        await new Promise((res, rej) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put({ id, name: f.name, type: f.type || 'application/octet-stream', size: f.size, buf });
+          tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+        });
+        saved.push({ id, name: f.name, type: f.type || 'application/octet-stream', size: f.size });
+      }
+      return saved;
+    }
+    async function downloadVaultFile(id) {
+      const db = await openVault();
+      const rec = await new Promise((res, rej) => {
+        const tx = db.transaction(DB_STORE, 'readonly');
+        const req = tx.objectStore(DB_STORE).get(id);
+        req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error);
+      });
+      if (!rec) return showToast(t('ഫയൽ കണ്ടെത്താനായില്ല', 'File not found'));
+      const url = URL.createObjectURL(new Blob([rec.buf], { type: rec.type }));
+      const a = document.createElement('a'); a.href = url; a.download = rec.name; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function readFileAsDataURL(file) {
+      return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+    }
+    async function handleEmblemUpload(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      state.emblem = await readFileAsDataURL(f);
+      document.getElementById('headerEmblemImg').src = state.emblem;
+      saveState(); showToast(t('എംബ്ലം അപ്‌ഡേറ്റ് ചെയ്തു', 'Emblem updated'));
+    }
+    function toggleLang() {
+      state.lang = state.lang === 'ml' ? 'en' : 'ml';
+      document.getElementById('langBtn').textContent = state.lang === 'ml' ? 'English' : 'മലയാളം';
+      applyBranding();
+      document.getElementById('emblemBtnText').textContent = t('എംബ്ലം മാറ്റുക', 'Change Emblem');
+      document.getElementById('exportJsonBtn').textContent = t('JSON ബാക്കപ്പ്', 'Backup JSON');
+      document.getElementById('importJsonBtnText').textContent = t('JSON റീസ്റ്റോർ', 'Restore JSON');
+      document.getElementById('printBtn').textContent = t('പ്രിന്റ്', 'Print');
+      const pubBtn = document.getElementById('publishCloudBtn');
+      if (pubBtn) pubBtn.textContent = t('ക്ലൗഡിലേക്ക് പ്രസിദ്ധീകരിക്കുക', 'Publish to Cloud');
+      saveState(); renderNav(); renderView();
+    }
+    function exportJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = `sabarmathi-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
+    }
+    function importJSON(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try { Object.assign(state, JSON.parse(r.result)); document.getElementById('headerEmblemImg').src = state.emblem || DEFAULT_EMBLEM_SVG; saveState(); renderView(); showToast(t('റീസ്റ്റോർ ചെയ്തു', 'Restored')); }
+        catch { showToast(t('അസാധുവായ JSON', 'Invalid JSON')); }
+      };
+      r.readAsText(f);
+    }
+    function navigate(route, subFilter = '') { state.route = route; state.subFilter = subFilter; renderNav(); renderView(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function renderNav() {
+      document.getElementById('navInner').innerHTML = NAV_ITEMS.map(item => {
+        const active = state.route === item.id ? 'active' : '';
+        const dd = item.children ? `<div class="dropdown">${item.children.map(ch => `<button onclick="navigate('${item.id}','${ch.replace(/'/g,"\'")}')">${ch}</button>`).join('')}</div>` : '';
+        return `<div class="nav-group"><button class="nav-pill ${active}" style="--pill-color:${item.color}" onclick="navigate('${item.id}','')">${state.lang==='ml'?item.ml:item.en}${item.children?' ▾':''}</button>${dd}</div>`;
+      }).join('');
+    }
+    function renderFileChips(files = []) {
+      if (!files.length) return '';
+      return `<div>${files.map(f => {
+        const action = f.url
+          ? `<a class="btn btn-slate btn-sm" style="padding:2px 6px;" href="${f.url}" target="_blank" rel="noopener">⬇</a>`
+          : `<button class="btn btn-slate btn-sm" style="padding:2px 6px;" onclick="downloadVaultFile('${f.id}')">⬇</button>`;
+        return `<span class="file-chip">📎 ${f.name} ${action}</span>`;
+      }).join('')}</div>`;
+    }
+    function openModal(title, bodyHtml) {
+      document.getElementById('readerCard').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;"><h3 style="margin:0;">${title}</h3><button class="btn btn-slate btn-sm" onclick="closeModal()">✕</button></div><hr/><div>${bodyHtml}</div>`;
+      document.getElementById('readerModal').style.display = 'flex';
+    }
+    function closeModal() { document.getElementById('readerModal').style.display = 'none'; }
+
+    function parseDelimitedText(text) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (!lines.length) return [];
+      const delim = lines[0].includes('\t') ? '\t' : ',';
+      const splitRow = (line) => {
+        const out = []; let cur = '', inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const c = line[i];
+          if (c === '"') inQ = !inQ;
+          else if (c === delim && !inQ) { out.push(cur.trim()); cur = ''; }
+          else cur += c;
+        }
+        out.push(cur.trim()); return out;
+      };
+      const h0 = splitRow(lines[0]).map(x => x.toLowerCase());
+      const hasH = h0.some(h => ['name','പേര്','group','ഗ്രൂപ്പ്','phone','ഫോൺ','role','email'].some(k => h.includes(k)));
+      const headers = hasH ? h0 : ['name','group','role','phone','email','notes'];
+      return (hasH ? lines.slice(1) : lines).map(line => {
+        const v = splitRow(line); const o = {};
+        headers.forEach((h, i) => {
+          const val = v[i] || '';
+          if (h.includes('name')||h.includes('പേര്')) o.name = val;
+          else if (h.includes('group')||h.includes('ഗ്രൂപ്പ്')) o.group = val;
+          else if (h.includes('role')||h.includes('designation')||h.includes('പദവി')) o.role = val;
+          else if (h.includes('phone')||h.includes('mobile')||h.includes('ഫോൺ')) o.phone = val;
+          else if (h.includes('email')||h.includes('ഇമെയിൽ')) o.email = val;
+          else o.notes = (o.notes ? o.notes + ' ' : '') + val;
+        });
+        if (!o.name && v[0]) o.name = v[0];
+        return o;
+      }).filter(r => r.name);
+    }
+    function downloadSampleCSV() {
+      const csv = 'Name,Group,Role,Phone,Email,Notes\nMember 1,Group A,Member,9847000001,m1@example.com,Sample\nMember 2,Group B,Coordinator,9847000002,m2@example.com,Sample\n';
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'sabarmathi-members-template.csv'; a.click();
+    }
+    async function handleBulkCSVFile(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      window.__bulkRows = parseDelimitedText(await f.text());
+      renderView(); showToast(`${window.__bulkRows.length} ${t('മെമ്പർമാരെ കണ്ടെത്തി', 'rows parsed')}`);
+    }
+    function commitBulkImport() {
+      const rows = window.__bulkRows || [];
+      if (!rows.length) return showToast(t('CSV ഫയൽ തിരഞ്ഞെടുക്കുക', 'Select CSV first'));
+      const defGrp = (document.getElementById('bulkDefaultGroup')?.value || '').trim();
+      const skipDupes = document.getElementById('bulkSkipDupes')?.checked ?? true;
+      let added = 0;
+      for (const r of rows) {
+        const grp = (r.group || defGrp || 'General').trim();
+        if (grp && !state.groups.some(g => g.name.toLowerCase() === grp.toLowerCase())) {
+          state.groups.push({ name: grp, description: '', files: [] });
+        }
+        if (skipDupes && state.members.some(m => m.name.toLowerCase() === r.name.toLowerCase() && (m.group||'').toLowerCase() === grp.toLowerCase())) continue;
+        state.members.push({ name: r.name, group: grp, role: r.role || 'Member', phone: r.phone || '', email: r.email || '', notes: r.notes || '', photo: '' });
+        added++;
+      }
+      window.__bulkRows = []; saveState(); renderView(); showToast(`${added} ${t('മെമ്പർമാരെ ചേർത്തു', 'imported')}`);
+    }
+
+    function renderView() {
+      const navObj = NAV_ITEMS.find(n => n.id === state.route) || NAV_ITEMS[0];
+      document.getElementById('breadcrumb').innerHTML = `<span>${t('ഹോം','Home')}</span> › <strong>${state.lang==='ml'?navObj.ml:navObj.en}</strong>${state.subFilter?` › <span>${state.subFilter}</span>`:''}`;
+      const root = document.getElementById('viewRoot');
+      switch (state.route) {
+        case 'home': return renderHome(root);
+        case 'exec': return renderExec(root);
+        case 'sub': return renderSub(root);
+        case 'groups': return renderGroups(root);
+        case 'bylaws': return renderBylaws(root);
+        case 'programs': return renderPrograms(root);
+        case 'activities': return renderSimpleList(root, 'activities', t('ഗ്രൂപ്പ് ആക്ടിവിറ്റീസ്','Group Activities'), '#0284c7', '#0369a1');
+        case 'competitions': return renderSimpleList(root, 'competitions', t('മത്സരങ്ങൾ','Competitions'), '#ea580c', '#c2410c');
+        case 'works': return renderSimpleList(root, 'works', t('രചനകൾ','Creative Works'), '#4f46e5', '#3730a3');
+        case 'join': return renderJoin(root);
+        case 'about': return renderAbout(root);
+      }
+    }
+
+    function renderHome(root) {
+      const wTitle = state.lang === 'ml'
+        ? (state.homeWelcomeMl || 'വെൽക്കം ടു സബർമതി സർഗ്ഗ സാഹിതി')
+        : (state.homeWelcomeEn || 'Welcome to Sabarmathi Sarga Saahithi');
+      const wSub = state.lang === 'ml' ? (state.homeSubMl || '') : (state.homeSubEn || '');
+      root.innerHTML = `
+        <div class="section-banner" style="--sec-a:#0f766e;--sec-b:#1d4ed8;">
+          <div>
+            <h2>${wTitle}</h2>
+            ${wSub ? `<p>${wSub}</p>` : ''}
+          </div>
+          <button class="btn btn-amber" onclick="openHomeWelcomeModal()">${t('എഡിറ്റ്','Edit')}</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi" style="--kpi-c:#2563eb"><div class="num">${state.execCommittee.length}</div><div class="lbl">${t('എക്സിക്യൂട്ടീവ്','Executive')}</div></div>
+          <div class="kpi" style="--kpi-c:#7c3aed"><div class="num">${state.subCommittees.length}</div><div class="lbl">${t('സബ് കമ്മിറ്റി','Sub-Committees')}</div></div>
+          <div class="kpi" style="--kpi-c:#059669"><div class="num">${state.groups.length}</div><div class="lbl">${t('ഗ്രൂപ്പുകൾ','Groups')}</div></div>
+          <div class="kpi" style="--kpi-c:#0d9488"><div class="num">${state.members.length}</div><div class="lbl">${t('മെമ്പേഴ്സ്','Members')}</div></div>
+          <div class="kpi" style="--kpi-c:#db2777"><div class="num">${state.programs.length}</div><div class="lbl">${t('പ്രോഗ്രാംസ്','Programs')}</div></div>
+          <div class="kpi" style="--kpi-c:#ea580c"><div class="num">${state.competitions.length}</div><div class="lbl">${t('മത്സരങ്ങൾ','Competitions')}</div></div>
+        </div>`;
+    }
+
+    function renderExec(root) {
+      root.innerHTML = `
+        <div class="section-banner" style="--sec-a:#2563eb;--sec-b:#1e40af;"><div><h2>${t('എക്സിക്യൂട്ടീവ് കമ്മിറ്റി','Executive Committee')}</h2></div></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>${t('മെമ്പറെ ചേർക്കുക','Add Member')}</h3>
+            <div class="form-row"><label>${t('പേര്','Name')}</label><input id="execName" /></div>
+            <div class="form-row"><label>${t('പദവി','Role')}</label><input id="execRole" /></div>
+            <div class="form-row"><label>${t('ഫോൺ','Phone')}</label><input id="execPhone" /></div>
+            <div class="form-row"><label>${t('ഫോട്ടോ','Photo')}</label><input id="execPhoto" type="file" accept="image/*" /></div>
+            <button class="btn btn-teal" onclick="addExec()">${t('സേവ് ചെയ്യുക','Save')}</button>
+          </div>
+          <div class="card">
+            <h3>${t('പട്ടിക','Roster')} (${state.execCommittee.length})</h3>
+            ${state.execCommittee.length ? `<div class="grid-2">${state.execCommittee.map((m,i)=>`
+              <div class="item-card">
+                <div class="item-top"><img class="avatar" src="${m.photo||DEFAULT_EMBLEM_SVG}" /><div><strong>${m.name}</strong><div style="font-size:0.84rem;color:var(--muted)">${m.role||''}</div><div style="font-size:0.8rem">${m.phone||''}</div></div></div>
+                <div style="display:flex;gap:8px;"><button class="btn btn-amber btn-sm" onclick="editExecModal(${i})">${t('എഡിറ്റ്','Edit')}</button><button class="btn btn-danger btn-sm" onclick="deleteFrom('execCommittee',${i})">${t('ഡിലീറ്റ്','Delete')}</button></div>
+              </div>`).join('')}</div>` : `<div class="empty">${t('വിവരങ്ങൾ ഇല്ല','No records')}</div>`}
+          </div>
+        </div>`;
+    }
+    async function addExec() {
+      const name = document.getElementById('execName').value.trim(); if (!name) return showToast(t('പേര് നൽകുക','Enter name'));
+      const pf = document.getElementById('execPhoto').files?.[0];
+      state.execCommittee.push({ name, role: document.getElementById('execRole').value.trim(), phone: document.getElementById('execPhone').value.trim(), photo: pf ? await readFileAsDataURL(pf) : '' });
+      saveState(); renderView();
+    }
+
+    function renderSub(root) {
+      const list = state.subFilter ? state.subCommittees.filter(s => s.committee === state.subFilter) : state.subCommittees;
+      root.innerHTML = `
+        <div class="section-banner" style="--sec-a:#7c3aed;--sec-b:#4c1d95;"><div><h2>${t('സബ് കമ്മിറ്റികൾ','Sub-Committees')} ${state.subFilter?'• '+state.subFilter:''}</h2></div></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>${t('ചേർക്കുക','Add Member')}</h3>
+            <div class="form-row"><label>${t('കമ്മിറ്റി','Committee')}</label><select id="subComm"><option ${state.subFilter==='Arts & Cultural'?'selected':''}>Arts & Cultural</option><option ${state.subFilter==='Literature & Publishing'?'selected':''}>Literature & Publishing</option><option ${state.subFilter==='Events & Media'?'selected':''}>Events & Media</option><option ${state.subFilter==='Finance & Welfare'?'selected':''}>Finance & Welfare</option></select></div>
+            <div class="form-row"><label>${t('പേര്','Name')}</label><input id="subName" /></div>
+            <div class="form-row"><label>${t('പദവി','Role')}</label><input id="subRole" /></div>
+            <div class="form-row"><label>${t('ഫോട്ടോ','Photo')}</label><input id="subPhoto" type="file" accept="image/*" /></div>
+            <div class="form-row"><label>${t('ഫയലുകൾ','Attachments')}</label><input id="subFiles" type="file" multiple /></div>
+            <button class="btn btn-purple" onclick="addSub()">${t('ചേർക്കുക','Add')}</button>
+          </div>
+          <div class="card">
+            <h3>${t('അംഗങ്ങൾ','Members')} (${list.length})</h3>
+            ${list.length ? list.map((m,i)=>`<div class="item-card" style="margin-bottom:10px;"><div class="item-top"><img class="avatar" src="${m.photo||DEFAULT_EMBLEM_SVG}" /><div><span class="badge">${m.committee}</span><div><strong>${m.name}</strong> — ${m.role||''}</div></div></div>${renderFileChips(m.files)}<button class="btn btn-danger btn-sm" onclick="deleteFrom('subCommittees',${i})">${t('ഡിലീറ്റ്','Delete')}</button></div>`).join('') : `<div class="empty">${t('വിവരങ്ങൾ ഇല്ല','No entries')}</div>`}
+          </div>
+        </div>`;
+    }
+    async function addSub() {
+      const name = document.getElementById('subName').value.trim(); if (!name) return showToast(t('പേര് നൽകുക','Enter name'));
+      const pf = document.getElementById('subPhoto').files?.[0];
+      const files = await saveFilesToVault(document.getElementById('subFiles').files);
+      state.subCommittees.push({ committee: document.getElementById('subComm').value, name, role: document.getElementById('subRole').value.trim(), photo: pf ? await readFileAsDataURL(pf) : '', files });
+      saveState(); renderView();
+    }
+
+    function renderGroups(root) {
+      const rows = window.__bulkRows || [];
+      root.innerHTML = `
+        <div class="section-banner" style="--sec-a:#059669;--sec-b:#0f766e;"><div><h2>${t('ഗ്രൂപ്പുകൾ & മെമ്പേഴ്സ്','Groups & Members')}</h2></div></div>
+        <div class="card">
+          <h3>${t('ബൾക്ക് CSV / TSV / TXT ഇമ്പോർട്ട് (200+)','Bulk CSV / TSV / TXT Importer (200+)')}</h3>
+          <div class="grid-2">
+            <div><label>${t('ഫയൽ','File')}</label><input type="file" accept=".csv,.tsv,.txt" onchange="handleBulkCSVFile(event)" /></div>
+            <div><label>${t('ഡിഫോൾട്ട് ഗ്രൂപ്പ്','Default Group')}</label><input id="bulkDefaultGroup" placeholder="e.g. Group A" /></div>
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <label style="margin:0;display:inline-flex;align-items:center;gap:6px;"><input type="checkbox" id="bulkSkipDupes" checked style="width:auto;" /> ${t('ഡ്യൂപ്ലിക്കേറ്റ് ഒഴിവാക്കുക','Skip duplicates')}</label>
+            <button class="btn btn-teal" onclick="commitBulkImport()">${t('ഇമ്പോർട്ട്','Import')} (${rows.length})</button>
+            <button class="btn btn-slate btn-sm" onclick="downloadSampleCSV()">${t('സാമ്പിൾ CSV','Sample CSV')}</button>
+          </div>
+          ${rows.length ? `<div style="margin-top:14px;max-height:240px;overflow:auto;"><table><thead><tr><th>#</th><th>Name</th><th>Group</th><th>Role</th><th>Phone</th></tr></thead><tbody>${rows.slice(0,30).map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${r.group||''}</td><td>${r.role||''}</td><td>${r.phone||''}</td></tr>`).join('')}</tbody></table></div>` : ''}
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>${t('പുതിയ ഗ്രൂപ്പ്','Create Group')}</h3>
+            <div class="form-row"><label>${t('പേര്','Name')}</label><input id="grpName" /></div>
+            <div class="form-row"><label>${t('വിവരണം','Description')}</label><textarea id="grpDesc"></textarea></div>
+            <div class="form-row"><label>${t('ഫയലുകൾ','Files')}</label><input id="grpFiles" type="file" multiple /></div>
+            <button class="btn btn-teal" onclick="addGroup()">${t('സേവ്','Save Group')}</button>
+          </div>
+          <div class="card">
+            <h3>${t('മെമ്പേഴ്സ്','Members')} (${state.members.length})</h3>
+            ${state.members.length ? `<div style="max-height:360px;overflow:auto;"><table><thead><tr><th>Name</th><th>Group</th><th>Role</th><th></th></tr></thead><tbody>${state.members.map((m,i)=>`<tr><td>${m.name}</td><td>${m.group||''}</td><td>${m.role||''}</td><td><button class="btn btn-danger btn-sm" onclick="deleteFrom('members',${i})">✕</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">${t('മെമ്പർമാർ ഇല്ല','No members')}</div>`}
+          </div>
+        </div>`;
+    }
+    async function addGroup() {
+      const name = document.getElementById('grpName').value.trim(); if (!name) return showToast(t('പേര് നൽകുക','Enter name'));
+      const files = await saveFilesToVault(document.getElementById('grpFiles').files);
+      state.groups.push({ name, description: document.getElementById('grpDesc').value.trim(), files });
+      saveState(); renderView();
+    }
+
+    function renderBylaws(root) {
+      root.innerHTML = `
+        <div class="section-banner" style="--sec-a:#b45309;--sec-b:#78350f;"><div><h2>${t('ബൈലോ','Bylaws')}</h2></div></div>
+        <div class="card">
+          <div class="form-row"><label>${t('തലക്കെട്ട്','Title')}</label><input id="bylawTitle" value="${state.bylaws.title||''}" /></div>
+          <div class="form-row"><label>${t('ഉള്ളടക്കം','Bylaws Text')}</label><textarea id="bylawText" style="min-height:220px;">${state.bylaws.text||''}</textarea></div>
+          <div class="form-row"><label>${t('ഫയലുകൾ','Upload Files')}</label><input id="bylawFiles" type="file" multiple accept=".pdf,.doc,.docx,.txt,.md,.html,image/*" /></div>
+          <button class="btn btn-amber" onclick="saveBylaws()">${t('സേവ്','Save Bylaws')}</button>
+          ${renderFileChips(state.bylaws.files)}
+        </div>`;
+    }
+    async function saveBylaws() {
+      const nf = await saveFilesToVault(document.getElementById('bylawFiles').files);
+      state.bylaws.title = document.getElementById('bylawTitle').value.trim();
+      state.bylaws.text = document.getElementById('bylawText').value;
+      state.bylaws.updated = formatDDMMYY(new Date());
+      state.bylaws.files = [...(state.bylaws.files||[]), ...nf];
+      saveState(); renderView(); showToast(t('സേവ് ചെയ്തു','Saved'));
+    }
+
+    function renderPrograms(root) {
+      root.innerHTML = `
+        <div class="section-banner" style="--sec-a:#db2777;--sec-b:#9d174d;"><div><h2>${t('ഫങ്ക്ഷൻസ് & പ്രോഗ്രാംസ്','Programs & Functions')}</h2></div></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>${t('ചേർക്കുക','Add Program')}</h3>
+            <div class="form-row"><label>${t('പേര്','Title')}</label><input id="progTitle" /></div>
+            <div class="form-row"><label>${t('തീയതി','Date')}</label><input id="progDate" type="date" /></div>
+            <div class="form-row"><label>${t('വിവരണം','Details')}</label><textarea id="progDesc"></textarea></div>
+            <div class="form-row"><label>${t('ഫയലുകൾ','Files')}</label><input id="progFiles" type="file" multiple /></div>
+            <button class="btn btn-rose" onclick="addProgram()">${t('സേവ്','Save')}</button>
+          </div>
+          <div class="card">
+            <h3>${t('പ്രോഗ്രാമുകൾ','Events')} (${state.programs.length})</h3>
+            ${state.programs.length ? state.programs.map((p,i)=>`<div class="item-card" style="margin-bottom:10px;"><div><strong>${p.title}</strong> <span class="badge">${formatDDMMYY(p.date)}</span></div><p style="margin:0;font-size:0.88rem">${p.desc||''}</p>${renderFileChips(p.files)}<div style="display:flex;gap:8px;"><button class="btn btn-amber btn-sm" onclick="editItemModal('programs',${i})">${t('എഡിറ്റ്','Edit')}</button><button class="btn btn-danger btn-sm" onclick="deleteFrom('programs',${i})">${t('ഡിലീറ്റ്','Delete')}</button></div></div>`).join('') : `<div class="empty">${t('ഇല്ല','No programs')}</div>`}
+          </div>
+        </div>`;
+    }
+    async function addProgram() {
+      const title = document.getElementById('progTitle').value.trim(); if (!title) return showToast(t('പേര് നൽകുക','Enter title'));
+      const files = await saveFilesToVault(document.getElementById('progFiles').files);
+      state.programs.push({ title, date: document.getElementById('progDate').value, desc: document.getElementById('progDesc').value.trim(), files });
+      saveState(); renderView();
+    }
+
+    function renderSimpleList(root, key, title, c1, c2) {
+      const list = state[key] || [];
+      root.innerHTML = `
+        <div class="section-banner" style="--sec-a:${c1};--sec-b:${c2};"><div><h2>${title}</h2></div></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>${t('ചേർക്കുക','Add Entry')}</h3>
+            <div class="form-row"><label>${t('തലക്കെട്ട്','Title')}</label><input id="sTitle" /></div>
+            <div class="form-row"><label>${t('വിവരണം','Details')}</label><textarea id="sDesc"></textarea></div>
+            <div class="form-row"><label>${t('ഫയലുകൾ','Attachments')}</label><input id="sFiles" type="file" multiple /></div>
+            <button class="btn btn-teal" onclick="addSimple('${key}')">${t('സേവ്','Save')}</button>
+          </div>
+          <div class="card">
+            <h3>${title} (${list.length})</h3>
+            ${list.length ? list.map((item,i)=>`<div class="item-card" style="margin-bottom:10px;"><strong>${item.title}</strong><p style="margin:0;font-size:0.88rem">${item.desc||''}</p>${renderFileChips(item.files)}<div style="display:flex;gap:8px;"><button class="btn btn-indigo btn-sm" onclick="openModal(${JSON.stringify(item.title)}, ${JSON.stringify(item.desc||'')})">${t('വായിക്കുക','Read')}</button><button class="btn btn-amber btn-sm" onclick="editItemModal('${key}',${i})">${t('എഡിറ്റ്','Edit')}</button><button class="btn btn-danger btn-sm" onclick="deleteFrom('${key}',${i})">${t('ഡിലീറ്റ്','Delete')}</button></div></div>`).join('') : `<div class="empty">${t('ഇല്ല','No entries')}</div>`}
+          </div>
+        </div>`;
+    }
+    async function addSimple(key) {
+      const title = document.getElementById('sTitle').value.trim(); if (!title) return showToast(t('തലക്കെട്ട് നൽകുക','Enter title'));
+      const files = await saveFilesToVault(document.getElementById('sFiles').files);
+      state[key].push({ title, desc: document.getElementById('sDesc').value.trim(), files });
+      saveState(); renderView();
+    }
+
+    function renderJoin(root) {
+      root.innerHTML = `
+        <div class="section-banner" style="--sec-a:#16a34a;--sec-b:#15803d;"><div><h2>${t('ജോയിൻ / രജിസ്റ്റർ','Join & Register')}</h2></div></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>${t('അപേക്ഷ','Registration')}</h3>
+            <div class="form-row"><label>${t('പേര്','Full Name')}</label><input id="regName" /></div>
+            <div class="form-row"><label>${t('ഫോൺ','Phone')}</label><input id="regPhone" /></div>
+            <div class="form-row"><label>${t('ഇമെയിൽ','Email')}</label><input id="regEmail" /></div>
+            <button class="btn btn-teal" onclick="addReg()">${t('സമർപ്പിക്കുക','Submit')}</button>
+          </div>
+          <div class="card">
+            <h3>${t('രജിസ്ട്രേഷനുകൾ','Submissions')} (${state.registrations.length})</h3>
+            ${state.registrations.length ? state.registrations.map((r,i)=>`<div class="item-card" style="margin-bottom:8px;"><strong>${r.name}</strong> — ${r.phone||''} ${r.email||''}<button class="btn btn-danger btn-sm" onclick="deleteFrom('registrations',${i})">✕</button></div>`).join('') : `<div class="empty">${t('ഇല്ല','No submissions')}</div>`}
+          </div>
+        </div>`;
+    }
+    function addReg() {
+      const name = document.getElementById('regName').value.trim(); if (!name) return showToast(t('പേര് നൽകുക','Enter name'));
+      state.registrations.push({ name, phone: document.getElementById('regPhone').value.trim(), email: document.getElementById('regEmail').value.trim() });
+      saveState(); renderView(); showToast(t('രജിസ്റ്റർ ചെയ്തു','Registered'));
+    }
+
+
+    function openHomeWelcomeModal() {
+      openModal(t('ഹോം ബാനർ എഡിറ്റ് ചെയ്യുക','Edit Home Banner'), `
+        <div class="form-row"><label>${t('മലയാളം വാചകം','Malayalam Heading')}</label><input id="hwMl" value="${(state.homeWelcomeMl||'വെൽക്കം ടു സബർമതി സർഗ്ഗ സാഹിതി').replace(/"/g,'&quot;')}" /></div>
+        <div class="form-row"><label>${t('ഇംഗ്ലീഷ് വാചകം','English Heading')}</label><input id="hwEn" value="${(state.homeWelcomeEn||'Welcome to Sabarmathi Sarga Saahithi').replace(/"/g,'&quot;')}" /></div>
+        <div class="form-row"><label>${t('സബ്-ടെക്സ്റ്റ് (മലയാളം - ഓപ്ഷണൽ)','Subtext ML (Optional)')}</label><input id="hsMl" value="${(state.homeSubMl||'').replace(/"/g,'&quot;')}" /></div>
+        <div class="form-row"><label>${t('സബ്-ടെക്സ്റ്റ് (ഇംഗ്ലീഷ് - ഓപ്ഷണൽ)','Subtext EN (Optional)')}</label><input id="hsEn" value="${(state.homeSubEn||'').replace(/"/g,'&quot;')}" /></div>
+        <button class="btn btn-teal" onclick="saveHomeWelcome()">${t('സേവ് ചെയ്യുക','Save')}</button>
+      `);
+    }
+    function saveHomeWelcome() {
+      state.homeWelcomeMl = document.getElementById('hwMl').value.trim() || 'വെൽക്കം ടു സബർമതി സർഗ്ഗ സാഹിതി';
+      state.homeWelcomeEn = document.getElementById('hwEn').value.trim() || 'Welcome to Sabarmathi Sarga Saahithi';
+      state.homeSubMl = document.getElementById('hsMl').value.trim();
+      state.homeSubEn = document.getElementById('hsEn').value.trim();
+      saveState(); closeModal(); renderView(); showToast(t('സേവ് ചെയ്തു','Saved'));
+    }
+
+    function renderAbout(root) {
+      const ab = state.about || {};
+      const heading = state.lang === 'ml' ? (ab.titleMl || 'എബൗട്ട് — സബർമതി സർഗ്ഗ സാഹിതി') : (ab.titleEn || 'About — Sabarmathi Sarga Saahithi');
+      const bodyText = state.lang === 'ml' ? (ab.bodyMl || '') : (ab.bodyEn || '');
+      root.innerHTML = `
+        <div class="section-banner" style="--sec-a:#0e7490;--sec-b:#1e3a8a;"><div><h2>${heading}</h2></div></div>
+        <div class="card">
+          <div class="form-row"><label>${t('തലക്കെട്ട് (മലയാളം)','Title (Malayalam)')}</label><input id="abTitleMl" value="${(ab.titleMl||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-row"><label>${t('തലക്കെട്ട് (ഇംഗ്ലീഷ്)','Title (English)')}</label><input id="abTitleEn" value="${(ab.titleEn||'').replace(/"/g,'&quot;')}" /></div>
+          <div class="form-row"><label>${t('സബർമതി സർഗ്ഗ സാഹിതിയെക്കുറിച്ചുള്ള വിവരങ്ങൾ (മലയാളം)','About Sabarmathi Sarga Saahithi (Malayalam)')}</label><textarea id="abBodyMl" style="min-height:180px;">${ab.bodyMl||''}</textarea></div>
+          <div class="form-row"><label>${t('About Text (English)','About Text (English)')}</label><textarea id="abBodyEn" style="min-height:140px;">${ab.bodyEn||''}</textarea></div>
+          <div class="form-row"><label>${t('ഫയലുകൾ അപ്‌ലോഡ് ചെയ്യുക','Upload Files')}</label><input id="abFiles" type="file" multiple accept=".pdf,.doc,.docx,.txt,.md,.html,image/*" /></div>
+          <button class="btn btn-teal" onclick="saveAbout()">${t('സേവ് ചെയ്യുക','Save About')}</button>
+          ${renderFileChips(ab.files)}
+          ${bodyText ? `<hr/><div style="white-space:pre-wrap;margin-top:12px;">${bodyText}</div>` : ''}
+        </div>`;
+    }
+    async function saveAbout() {
+      const nf = await saveFilesToVault(document.getElementById('abFiles').files);
+      state.about = {
+        titleMl: document.getElementById('abTitleMl').value.trim() || 'എബൗട്ട് — സബർമതി സർഗ്ഗ സാഹിതി',
+        titleEn: document.getElementById('abTitleEn').value.trim() || 'About — Sabarmathi Sarga Saahithi',
+        bodyMl: document.getElementById('abBodyMl').value,
+        bodyEn: document.getElementById('abBodyEn').value,
+        files: [...(state.about?.files || []), ...nf]
+      };
+      saveState(); renderView(); showToast(t('എബൗട്ട് സേവ് ചെയ്തു','About saved'));
+    }
+
+    function openSiteSettingsModal() {
+      const body = `
+        <div class="form-row"><label>${t('മലയാളം തലക്കെട്ട്','Malayalam Title')}</label><input id="cfgTitleMl" value="${(state.siteTitleMl||'').replace(/"/g,'&quot;')}" /></div>
+        <div class="form-row"><label>${t('ഇംഗ്ലീഷ് തലക്കെട്ട്','English Title')}</label><input id="cfgTitleEn" value="${(state.siteTitleEn||'').replace(/"/g,'&quot;')}" /></div>
+        <div class="form-row"><label>${t('സബ്-ടൈറ്റിൽ (മലയാളം)','Subtitle (ML)')}</label><input id="cfgSubMl" value="${(state.siteSubMl||'').replace(/"/g,'&quot;')}" /></div>
+        <div class="form-row"><label>${t('സബ്-ടൈറ്റിൽ (ഇംഗ്ലീഷ്)','Subtitle (EN)')}</label><input id="cfgSubEn" value="${(state.siteSubEn||'').replace(/"/g,'&quot;')}" /></div>
+        <div class="grid-2">
+          <div class="form-row"><label>${t('ഹെഡർ കളർ 1','Header Color 1')}</label><input id="cfgC1" type="color" value="${state.headerGradStart||'#0b132b'}" /></div>
+          <div class="form-row"><label>${t('ഹെഡർ കളർ 2','Header Color 2')}</label><input id="cfgC2" type="color" value="${state.headerGradEnd||'#0f766e'}" /></div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;">
+          <button class="btn btn-teal" onclick="saveSiteSettings()">${t('സേവ് ചെയ്യുക','Save Site Settings')}</button>
+        </div>
+      `;
+      openModal(t('സൈറ്റ് വിവരങ്ങൾ എഡിറ്റ് ചെയ്യുക','Edit Site Settings'), body);
+    }
+    function saveSiteSettings() {
+      state.siteTitleMl = document.getElementById('cfgTitleMl').value.trim() || 'സബർമതി സർഗ്ഗ സാഹിതി';
+      state.siteTitleEn = document.getElementById('cfgTitleEn').value.trim() || 'Sabarmathi Sarga Saahithi';
+      state.siteSubMl = document.getElementById('cfgSubMl').value.trim();
+      state.siteSubEn = document.getElementById('cfgSubEn').value.trim();
+      state.headerGradStart = document.getElementById('cfgC1').value;
+      state.headerGradEnd = document.getElementById('cfgC2').value;
+      saveState(); applyBranding(); closeModal();
+      showToast(t('സൈറ്റ് മാറ്റങ്ങൾ സേവ് ചെയ്തു','Site settings saved'));
+    }
+
+    function editExecModal(i) {
+      const m = state.execCommittee[i]; if (!m) return;
+      openModal(t('മെമ്പറെ എഡിറ്റ് ചെയ്യുക','Edit Executive Member'), `
+        <div class="form-row"><label>${t('പേര്','Name')}</label><input id="edExecName" value="${(m.name||'').replace(/"/g,'&quot;')}" /></div>
+        <div class="form-row"><label>${t('പദവി','Role')}</label><input id="edExecRole" value="${(m.role||'').replace(/"/g,'&quot;')}" /></div>
+        <div class="form-row"><label>${t('ഫോൺ','Phone')}</label><input id="edExecPhone" value="${(m.phone||'').replace(/"/g,'&quot;')}" /></div>
+        <div class="form-row"><label>${t('പുതിയ ഫോട്ടോ (ഓപ്ഷണൽ)','New Photo (Optional)')}</label><input id="edExecPhoto" type="file" accept="image/*" /></div>
+        <button class="btn btn-teal" onclick="saveExecEdit(${i})">${t('സേവ് ചെയ്യുക','Save Changes')}</button>
+      `);
+    }
+    async function saveExecEdit(i) {
+      const m = state.execCommittee[i]; if (!m) return;
+      const pf = document.getElementById('edExecPhoto').files?.[0];
+      m.name = document.getElementById('edExecName').value.trim() || m.name;
+      m.role = document.getElementById('edExecRole').value.trim();
+      m.phone = document.getElementById('edExecPhone').value.trim();
+      if (pf) m.photo = await readFileAsDataURL(pf);
+      saveState(); closeModal(); renderView(); showToast(t('അപ്‌ഡേറ്റ് ചെയ്തു','Updated'));
+    }
+
+    function editItemModal(key, i) {
+      const item = (state[key] || [])[i]; if (!item) return;
+      openModal(t('എഡിറ്റ് ചെയ്യുക','Edit Entry'), `
+        <div class="form-row"><label>${t('തലക്കെട്ട് / പേര്','Title / Name')}</label><input id="edTitle" value="${(item.title||item.name||'').replace(/"/g,'&quot;')}" /></div>
+        ${item.date !== undefined ? `<div class="form-row"><label>${t('തീയതി','Date')}</label><input id="edDate" type="date" value="${item.date||''}" /></div>` : ''}
+        <div class="form-row"><label>${t('വിവരണം','Details')}</label><textarea id="edDesc">${item.desc||item.description||''}</textarea></div>
+        <div class="form-row"><label>${t('കൂടുതൽ ഫയലുകൾ','Add Files')}</label><input id="edFiles" type="file" multiple /></div>
+        <button class="btn btn-teal" onclick="saveItemEdit('${key}',${i})">${t('സേവ് ചെയ്യുക','Save Changes')}</button>
+      `);
+    }
+    async function saveItemEdit(key, i) {
+      const item = state[key][i]; if (!item) return;
+      const val = document.getElementById('edTitle').value.trim();
+      if ('title' in item) item.title = val || item.title;
+      else item.name = val || item.name;
+      const dEl = document.getElementById('edDate');
+      if (dEl) item.date = dEl.value;
+      const desc = document.getElementById('edDesc').value.trim();
+      if ('desc' in item) item.desc = desc;
+      else item.description = desc;
+      const nf = await saveFilesToVault(document.getElementById('edFiles').files);
+      if (nf.length) item.files = [...(item.files||[]), ...nf];
+      saveState(); closeModal(); renderView(); showToast(t('അപ്‌ഡേറ്റ് ചെയ്തു','Updated'));
+    }
+
+    function deleteFrom(key, idx) { state[key].splice(idx, 1); saveState(); renderView(); if (window.cloudAuth && window.cloudAuth.getUser() && window.pushStateToCloud) window.pushStateToCloud(false); }
+
+    loadState(); renderNav(); renderView();
+  </script>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    sb_publishable_F7c2ajfG-yOQxOtaPGCung_AvEX57vB;
+    sb_secret_c-p6z7RZvWEzYBs93cmIzQ_4tGv4RLh;
+    const BUCKET = 'sabarmathi-vault';
+
+    const isConfigured = !SUPABASE_URL.includes('YOUR-PROJECT-REF') && !SUPABASE_ANON_KEY.includes('YOUR-ANON-KEY');
+    const sb = isConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    let currentUser = null;
+
+    const SECTIONS = [
+      'execCommittee', 'subCommittees', 'groups', 'members',
+      'programs', 'activities', 'competitions', 'works'
+    ];
+
+    window.cloudAuth = {
+      getUser: () => currentUser,
+      async signIn(email, password) {
+        if (!sb) throw new Error('Set SUPABASE_URL and SUPABASE_ANON_KEY first.');
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        currentUser = data.user;
+        updateAdminUI();
+        showToast(t('അഡ്മിൻ ലോഗിൻ വിജയകരം', 'Officer signed in'));
+      },
+      async signOut() {
+        if (!sb) return;
+        await sb.auth.signOut();
+        currentUser = null;
+        updateAdminUI();
+        showToast(t('ലോഗ് ഔട്ട് ചെയ്തു', 'Signed out'));
+      }
+    };
+
+    function updateAdminUI() {
+      const btn = document.getElementById('cloudAuthBtn');
+      const badge = document.getElementById('cloudStatusBadge');
+      if (btn) {
+        btn.textContent = currentUser
+          ? t('അഡ്മിൻ ഔട്ട്', 'Admin Out')
+          : t('അഡ്മിൻ ലോഗിൻ', 'Admin Login');
+      }
+      if (badge) {
+        if (!isConfigured) {
+          badge.textContent = t('കോൺഫിഗർ ചെയ്യുക', 'Setup Needed');
+          badge.style.background = '#334155';
+        } else if (currentUser) {
+          badge.textContent = t('ലൈവ് അഡ്മിൻ', 'Cloud Ready');
+          badge.style.background = '#065f46';
+        } else {
+          badge.textContent = t('പബ്ലിക് റീഡ്', 'Public Read');
+          badge.style.background = '#1e3a8a';
+        }
+      }
+    }
+
+    window.openCloudAuthModal = function () {
+      if (!isConfigured) {
+        return openModal(t('Supabase സജ്ജീകരണം', 'Supabase Setup Needed'), `
+          <p>${t('ഫയലിൽ SUPABASE_URL, SUPABASE_ANON_KEY എന്നിവ ചേർക്കുക.', 'Replace SUPABASE_URL and SUPABASE_ANON_KEY inside index.html to enable live cloud sync.')}</p>
+        `);
+      }
+      if (currentUser) {
+        return openModal(t('അഡ്മിൻ സെഷൻ', 'Officer Session'), `
+          <p>${t('ലോഗിൻ ചെയ്തത്:', 'Signed in as:')} <strong>${currentUser.email}</strong></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-purple" onclick="window.pushStateToCloud(true);closeModal();">${t('ക്ലൗഡിലേക്ക് പ്രസിദ്ധീകരിക്കുക','Publish to Cloud')}</button>
+            <button class="btn btn-danger" onclick="window.cloudAuth.signOut();closeModal();">${t('ലോഗ് ഔട്ട്','Sign Out')}</button>
+          </div>
+        `);
+      }
+      openModal(t('കമ്മിറ്റി അഡ്മിൻ ലോഗിൻ', 'Officer Login'), `
+        <div class="form-row"><label>Email</label><input id="sbEmail" type="email" autocomplete="username" /></div>
+        <div class="form-row"><label>Password</label><input id="sbPass" type="password" autocomplete="current-password" /></div>
+        <button class="btn btn-teal" onclick="submitCloudLogin()">${t('ലോഗിൻ','Sign In')}</button>
+      `);
+    };
+
+    window.submitCloudLogin = async function () {
+      try {
+        await window.cloudAuth.signIn(
+          document.getElementById('sbEmail').value.trim(),
+          document.getElementById('sbPass').value
+        );
+        closeModal();
+      } catch (e) {
+        showToast(e.message || 'Login failed');
+      }
+    };
+
+    window.uploadFilesCloud = async function (fileList) {
+      if (!sb || !currentUser) return [];
+      const uploaded = [];
+      for (const f of Array.from(fileList || [])) {
+        const path = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const { error } = await sb.storage.from(BUCKET).upload(path, f, { upsert: false });
+        if (error) { showToast(error.message); continue; }
+        const { data } = sb.storage.from(BUCKET).getPublicUrl(path);
+        uploaded.push({ id: path, name: f.name, type: f.type, size: f.size, url: data.publicUrl });
+      }
+      return uploaded;
+    };
+
+    async function pullCloudState() {
+      if (!sb) return;
+      const { data: meta } = await sb.from('portal_meta').select('*').eq('id', 'sabarmathi_main').single();
+      if (meta) {
+        state.lang = meta.lang || state.lang;
+        state.emblem = meta.emblem || state.emblem;
+        state.siteTitleMl = meta.site_title_ml;
+        state.siteTitleEn = meta.site_title_en;
+        state.siteSubMl = meta.site_sub_ml;
+        state.siteSubEn = meta.site_sub_en;
+        state.headerGradStart = meta.header_grad_start;
+        state.headerGradEnd = meta.header_grad_end;
+        state.homeWelcomeMl = meta.home_welcome_ml;
+        state.homeWelcomeEn = meta.home_welcome_en;
+        state.homeSubMl = meta.home_sub_ml;
+        state.homeSubEn = meta.home_sub_en;
+        state.bylaws = meta.bylaws || state.bylaws;
+        state.about = meta.about || state.about;
+      }
+
+      const { data: items } = await sb.from('portal_items').select('section,payload,sort_order').order('sort_order');
+      if (Array.isArray(items)) {
+        for (const sec of SECTIONS) state[sec] = [];
+        for (const row of items) {
+          if (state[row.section]) state[row.section].push(row.payload);
+        }
+      }
+
+      if (currentUser) {
+        const { data: regs } = await sb.from('registrations').select('name,phone,email').order('created_at', { ascending: false });
+        if (Array.isArray(regs)) state.registrations = regs;
+      }
+
+      saveState();
+      applyBranding();
+      renderNav();
+      renderView();
+    }
+
+    window.pushStateToCloud = async function (notify = false) {
+      if (!sb) return showToast(t('Supabase കോൺഫിഗർ ചെയ്യുക', 'Configure Supabase first'));
+      if (!currentUser) {
+        window.openCloudAuthModal();
+        return showToast(t('അഡ്മിൻ ലോഗിൻ ആവശ്യമാണ്', 'Sign in as officer first'));
+      }
+      const { error: metaErr } = await sb.from('portal_meta').upsert({
+        id: 'sabarmathi_main',
+        lang: state.lang,
+        emblem: state.emblem,
+        site_title_ml: state.siteTitleMl,
+        site_title_en: state.siteTitleEn,
+        site_sub_ml: state.siteSubMl,
+        site_sub_en: state.siteSubEn,
+        header_grad_start: state.headerGradStart,
+        header_grad_end: state.headerGradEnd,
+        home_welcome_ml: state.homeWelcomeMl,
+        home_welcome_en: state.homeWelcomeEn,
+        home_sub_ml: state.homeSubMl,
+        home_sub_en: state.homeSubEn,
+        bylaws: state.bylaws,
+        about: state.about,
+        updated_at: new Date().toISOString()
+      });
+      if (metaErr) return showToast(metaErr.message);
+
+      const rows = [];
+      for (const sec of SECTIONS) {
+        (state[sec] || []).forEach((payload, idx) => {
+          rows.push({ section: sec, payload, sort_order: idx });
+        });
+      }
+      const { error: delErr } = await sb.from('portal_items').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      if (delErr) return showToast(delErr.message);
+      for (let i = 0; i < rows.length; i += 200) {
+        const { error: insErr } = await sb.from('portal_items').insert(rows.slice(i, i + 200));
+        if (insErr) return showToast(insErr.message);
+      }
+      if (notify) showToast(t('ക്ലൗഡിൽ പ്രസിദ്ധീകരിച്ചു', 'Published to cloud'));
+    };
+
+    const origAddReg = window.addReg;
+    window.addReg = async function () {
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      if (!name) return showToast(t('പേര് നൽകുക', 'Enter name'));
+      if (sb) {
+        const { error } = await sb.from('registrations').insert({ name, phone, email });
+        if (error) return showToast(error.message);
+      }
+      if (typeof origAddReg === 'function') {
+        document.getElementById('regName').value = '';
+      }
+      state.registrations.unshift({ name, phone, email });
+      saveState();
+      renderView();
+      showToast(t('രജിസ്റ്റർ ചെയ്തു', 'Registered'));
+    };
+
+    const hdr = document.querySelector('.header-controls');
+    if (hdr && !document.getElementById('cloudAuthBtn')) {
+      const b = document.createElement('button');
+      b.id = 'cloudAuthBtn';
+      b.className = 'btn btn-teal btn-sm';
+      b.onclick = window.openCloudAuthModal;
+      hdr.prepend(b);
+    }
+
+    if (sb) {
+      const { data: { session } } = await sb.auth.getSession();
+      currentUser = session?.user || null;
+      updateAdminUI();
+      pullCloudState();
+    } else {
+      updateAdminUI();
+    }
+  </script>
+</body>
+</html>
